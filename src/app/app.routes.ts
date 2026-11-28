@@ -3,4 +3,4 @@ import { TeamList } from './team-list/team-list';
 import { TeamDetail } from './team-detail/team-detail';
 
 export const routes: Routes = [{ path: 'teams', component: TeamList },
-  { path: 'teams/:id', component: TeamDetail, }];
+  { path: 'teams/edit/:id', component: TeamDetail, }];

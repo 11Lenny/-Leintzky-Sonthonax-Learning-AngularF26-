@@ -5,6 +5,9 @@
   <a [routerLink]="['/teams', team.team]">
   <app-team-list-item [teams]="team" />
   </a>
+  <a [routerLink]="['/teams/edit', team.team]">
+    Edit
+  </a>
 }@empty {
   <p>No teamService to show yet.</p>
 }
