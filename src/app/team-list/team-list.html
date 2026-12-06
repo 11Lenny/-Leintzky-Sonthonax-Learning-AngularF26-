@@ -1,16 +1,29 @@
-<header>Championship teamService</header>
 
-<p>team-list works!</p>
-@for (team of teamList; track team.team) {
-  <a [routerLink]="['/teams', team.team]">
-  <app-team-list-item [teams]="team" />
-  </a>
-  <a [routerLink]="['/teams/edit', team.team]">
-    Edit
-  </a>
-}@empty {
-  <p>No teamService to show yet.</p>
+@for (team of teamList ; track team.name){
+  <h1>{{team.team}}</h1>
+  <p>{{team.name}}</p>
+  <p>{{team.championships}}</p>
+  <p>{{team.greatestPlayer}}</p>
+  <p>{{team.contender}}</p>
+
+
+  @switch (team.contender){
+    @case (true){
+      <p>This Team is a contender!</p>
+    }
+    @case (false){
+      <p>This Team is not a contender!</p>
+    }
+
+  }
 }
-/*
-'Teams/:id'
-*/
+
+@empty {"nothing to display"}
+
+<!--TODO complete the if for next week -->
+
+@if (teamList){
+  contender: Yes
+} @else {
+  contender: No
+}

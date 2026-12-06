@@ -1,32 +1,7 @@
-
-@for (team of teamList ; track team.name){
-  <h1>{{team.team}}</h1>
-  <p>{{team.name}}</p>
-  <p>{{team.championships}}</p>
-  <p>{{team.greatestPlayer}}</p>
-  <p>{{team.contender}}</p>
-
-
-  @switch (team.contender){
-    @case (true){
-      <p>This Team is a contender!</p>
-    }
-    @case (false){
-      <p>This Team is not a contender!</p>
-    }
-
-  }
-}
-
-@empty {"nothing to display"}
-
-<!--TODO complete the if for next week -->
-
-@if (teamList){
-contender: Yes
-} @else {
-  contender: No
-}
+<nav>
+  <a routerlink="/teams">Test</a>
+  <a routerLink="/add">Add Team</a>
+</nav>
 
 <router-outlet/>
 

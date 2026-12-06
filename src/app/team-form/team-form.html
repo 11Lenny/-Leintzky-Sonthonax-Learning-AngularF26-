@@ -1,20 +1,42 @@
 <p>team-form works!</p>
 
-<form [formGroup]="teamForm" (ngSubmit)="onSubmit()">
-  <input formControlName="name" placeholder="Name" />
-  @if (teamForm.controls.name.touched &&
-  teamForm.controls.name.invalid) {
-    <p class="error">A name of at least 2 characters is required.</p>
+
+ <form [formGroup]="teamForm" (ngSubmit)="onSubmit()">
+<button matButton="filled" type="submit" [disabled]="teamForm.invalid">Save</button>
+<!--<a matButton="outlined" routerLink="/teams">Cancel</a>-->
+   <mat-form-field appearance="outline">
+     <mat-label>Name</mat-label>
+     <input matInput formControlName="name" />
+   </mat-form-field>
+<!--  <input formControlName="name" placeholder="Name" />-->
+  @if (teamForm.controls.name.hasError('required')) {
+    <mat-hint><mat-error>name invalid</mat-error></mat-hint>
+  } @else if (teamForm.controls.name.hasError('minlength')) {
+    <mat-error>A name of at least 2 characters is required.</mat-error>
   }
+    <p class="error">A name of at least 2 characters is required.</p>
+    <button matButton>Clear</button>
+
+
+
+  <button type="submit" [disabled]="teamForm.invalid">
+<!--    <mat-form-field appearance="outline">-->
+    Add Team
+<!--    </mat-form-field>-->
+  </button>
+   <mat-form-field appearance="outline">
+     <mat-label>City</mat-label>
+     <input matInput formControlName="city" />
+   </mat-form-field>
+   <mat-form-field appearance="outline">
+     <mat-label>Championships</mat-label>
+  <input matInput type="number" formControlName="championships">
+   </mat-form-field>
+<!--  <input type="checkbox" formControlName="contender">-->
+   <mat-checkbox formControlName="contender">Contender</mat-checkbox>
 
   <button type="submit" [disabled]="teamForm.invalid">
     Add Team
   </button>
-  <input formControlName="city" placeholder="City" />
-  <input type="number" formControlName="championships">
-  <input type="checkbox" formControlName="contender">
 
-  <button type="submit" [disabled]="teamForm.invalid">
-    Add Team
-  </button>
 </form>
