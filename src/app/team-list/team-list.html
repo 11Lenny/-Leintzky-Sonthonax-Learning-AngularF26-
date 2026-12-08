@@ -23,9 +23,10 @@
 <mat-paginator [length]="4"
                [pageSize]="10"
                [pageSizeOptions]="[5, 10, 25, 100]"
+               [pageIndex]="pageIndex()"
                aria-label="Select page">
 </mat-paginator>
-
+<!--my understanding is that I cannot make a [length]="total()" because I do not have an API?-->
 <!--TODO complete the if for next week -->
 
 @if (teamList){

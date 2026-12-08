@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { Team } from '../Shared/Models/teams';
 import { TeamListItem } from '../team-list-item/team-list-item';
 import { RouterLink} from '@angular/router';
-import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+// import { slice } from @
 
 @Component({
   imports: [TeamListItem, RouterLink, MatPaginatorModule],
@@ -11,6 +12,10 @@ import { MatPaginatorModule } from '@angular/material/paginator';
   templateUrl: './team-list.html',
 })
 export class TeamList {
+  pageIndex = signal(0);
+  pageSize = signal(10);
+  onPage(e: PageEvent) { this.pageIndex.set(e.pageIndex); this.pageSize.set(e.pageSize); }
+
   teamList: Team[] = [
     {
       team: 1,
