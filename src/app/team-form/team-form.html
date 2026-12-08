@@ -19,14 +19,19 @@
 
 
 
-  <button type="submit" [disabled]="teamForm.invalid">
+  <button matButton type="submit" [disabled]="teamForm.invalid">
 <!--    <mat-form-field appearance="outline">-->
     Add Team
 <!--    </mat-form-field>-->
   </button>
    <mat-form-field appearance="outline">
      <mat-label>City</mat-label>
-     <input matInput formControlName="city" />
+     <input matInput formControlName="city" [matAutocomplete]="auto" />
+     <mat-autocomplete #auto="matAutocomplete">
+       @for (option of options; track option) {
+         <mat-option [value]="option">{{ option }}</mat-option>
+       }
+     </mat-autocomplete>
    </mat-form-field>
    <mat-form-field appearance="outline">
      <mat-label>Championships</mat-label>
@@ -35,7 +40,7 @@
 <!--  <input type="checkbox" formControlName="contender">-->
    <mat-checkbox formControlName="contender">Contender</mat-checkbox>
 
-  <button type="submit" [disabled]="teamForm.invalid">
+  <button matButton type="submit" [disabled]="teamForm.invalid">
     Add Team
   </button>
 

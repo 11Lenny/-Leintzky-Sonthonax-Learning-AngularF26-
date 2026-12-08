@@ -5,7 +5,8 @@ import { teamService} from '../services/teamService';
 import { MatError, MatFormField, MatHint, MatInput, MatLabel } from '@angular/material/input';
 // import { MatSelect } from '@angular/material/select';
 import { MatCheckbox } from '@angular/material/checkbox';
-
+import  { MatAutocomplete, MatAutocompleteTrigger, MatOption } from '@angular/material/autocomplete';
+import  { MatButton} from '@angular/material/button';
 
 
 @Component({
@@ -18,6 +19,10 @@ import { MatCheckbox } from '@angular/material/checkbox';
     MatLabel,
     // MatSelect,
     MatCheckbox,
+    MatAutocompleteTrigger,
+    MatAutocomplete,
+    MatOption,
+    MatButton
   ],
   selector: 'app-team-form',
   styleUrl: './team-form.css',
@@ -32,6 +37,8 @@ export class TeamForm {
     championships: [0, Validators.required],
     contender: [false],
   });
+
+  options = ['Montreal', 'Los Angeles', 'New England', 'New York'];
 
   constructor() {
     effect(() => {

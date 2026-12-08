@@ -2,9 +2,10 @@ import { Component, numberAttribute, signal } from '@angular/core';
 import {Team} from './Shared/Models/teams';
 import { TeamList } from './team-list/team-list';
 import { RouterLink, RouterOutlet } from '@angular/router';
+import { MatToolbar} from '@angular/material/toolbar';
 
 @Component({
-  imports: [TeamList, RouterOutlet, RouterLink],
+  imports: [TeamList, RouterOutlet, RouterLink, MatToolbar],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

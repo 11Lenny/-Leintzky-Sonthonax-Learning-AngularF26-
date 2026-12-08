@@ -6,7 +6,7 @@ This project was generated using [Angular CLI](https://github.com/angular/angula
 
 To start a local development server, run:
 
-```bash
+``n`bash
 ng serve
 ```
 
@@ -60,3 +60,6 @@ For more information on using the Angular CLI, including detailed command refere
 
 ## Angular Material
 Chose #769CDF as blue is often associated with sports
+
+## Material Components
+Added 3/5. Paginator, Autocomplete, and Toolbar added

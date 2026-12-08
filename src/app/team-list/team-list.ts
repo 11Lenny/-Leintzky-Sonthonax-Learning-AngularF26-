@@ -2,9 +2,10 @@ import { Component } from '@angular/core';
 import { Team } from '../Shared/Models/teams';
 import { TeamListItem } from '../team-list-item/team-list-item';
 import { RouterLink} from '@angular/router';
+import { MatPaginatorModule } from '@angular/material/paginator';
 
 @Component({
-  imports: [TeamListItem, RouterLink],
+  imports: [TeamListItem, RouterLink, MatPaginatorModule],
   selector: 'app-team-list',
   styleUrl: './team-list.css',
   templateUrl: './team-list.html',
