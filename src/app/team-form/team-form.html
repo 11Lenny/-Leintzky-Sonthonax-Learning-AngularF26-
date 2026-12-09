@@ -40,7 +40,7 @@
 <!--  <input type="checkbox" formControlName="contender">-->
    <mat-checkbox formControlName="contender">Contender</mat-checkbox>
 
-  <button matButton type="submit" [disabled]="teamForm.invalid">
+  <button matButton (complete)="onComplete('Team added successfully')" type="submit" [disabled]="teamForm.invalid">
     Add Team
   </button>
 

@@ -7,6 +7,7 @@ import { MatError, MatFormField, MatHint, MatInput, MatLabel } from '@angular/ma
 import  { MatCheckbox } from '@angular/material/checkbox';
 import  { MatAutocomplete, MatAutocompleteTrigger, MatOption } from '@angular/material/autocomplete';
 import  { MatButton} from '@angular/material/button';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 
 
@@ -61,6 +62,7 @@ export class TeamForm {
   private service = inject(teamService);
 
   id = input<string>();
+  snackBar = inject(MatSnackBar);
 
   protected onSubmit() {
     if (this.teamForm.invalid) return;
@@ -69,5 +71,14 @@ export class TeamForm {
     // this.service.teamList({ team: Date.now(), ...value });
     this.teamForm.reset({ championships: 0, contender: false });
     // this.teamForm.patchValue(team);
+    this.onComplete('Team added successfully')
   }
+
+  onComplete(text: string){
+    this.snackBar.open('Team added', 'OK', {duration:2000})
+  }
+
+  // onDelete(string) {
+  //   this.snackBar.delete('Team deleted', 'OK', {duration:2000})
+  // }
 }

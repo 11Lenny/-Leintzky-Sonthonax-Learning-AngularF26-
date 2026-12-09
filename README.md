@@ -63,3 +63,7 @@ Chose #769CDF as blue is often associated with sports
 
 ## Material Components
 Added 3/5. Paginator, Autocomplete, and Toolbar added
+
+## Missing parts
+18, 24. Did the add on 25, but like you said, forget the edit and delete events
+Same for 26

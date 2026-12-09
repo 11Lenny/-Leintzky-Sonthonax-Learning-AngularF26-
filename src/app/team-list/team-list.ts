@@ -1,9 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Team } from '../Shared/Models/teams';
 import { TeamListItem } from '../team-list-item/team-list-item';
 import { RouterLink} from '@angular/router';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 // import { slice } from @
+import {MatButtonModule} from '@angular/material/button';
+import { MAT_DIALOG_DATA, MatDialogModule} from '@angular/material/dialog';
 
 @Component({
   imports: [TeamListItem, RouterLink, MatPaginatorModule],
